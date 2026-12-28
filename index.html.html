@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Академия единоборств Алексея Олейника — ММА · Борьба · Самбо</title>
+<style>
+  :root{
+    --bg:#070709; --bg2:#0e0e13; --card:#14141b;
+    --accent:#e11d2e; --accent2:#f5b301;
+    --text:#f4f4f6; --muted:#8b8b9a;
+    --border:#23232e;
+    --glow:rgba(225,29,46,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HEADER ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;padding:18px 0}
+  header.scrolled{background:rgba(7,7,9,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:12px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:900;font-size:17px;letter-spacing:1.5px;text-transform:uppercase}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:28px;list-style:none}
+  .menu a{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;transition:.2s;position:relative}
+  .menu a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--accent);transition:.25s}
+  .menu a:hover{color:var(--text)}
+  .menu a:hover::after{width:100%}
+  .burger{display:none;font-size:26px;background:none;border:none;color:var(--text);cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 60px}
+  .hero::before{content:'';position:absolute;inset:0;background:
+    radial-gradient(ellipse 60% 50% at 70% 30%,rgba(225,29,46,.22),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%,rgba(245,179,1,.08),transparent 60%),
+    linear-gradient(180deg,#070709 0%,#0e0e13 100%)}
+  .hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:38px 38px;opacity:.5;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;max-width:820px}
+  .hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:700;margin-bottom:26px}
+  .hero .tag::before{content:'';width:36px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(42px,7vw,86px);line-height:.98;font-weight:900;letter-spacing:-2px;margin-bottom:26px;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--accent);display:block}
+  .hero h1 .outline{-webkit-text-stroke:2px var(--accent2);color:transparent}
+  .hero p{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:600px;margin-bottom:38px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-radius:4px;cursor:pointer;border:none;transition:.25s;position:relative;overflow:hidden}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 40px -8px var(--glow)}
+  .btn-primary:hover{background:#c4121f;transform:translateY(-2px);box-shadow:0 14px 50px -8px var(--glow)}
+  .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+  .btn-outline:hover{border-color:var(--accent2);color:var(--accent2)}
+  .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;z-index:2;animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:110px 0;position:relative}
+  .section-head{margin-bottom:64px;max-width:720px}
+  .section-head .kicker{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:14px}
+  .section-head h2{font-size:clamp(32px,4.5vw,54px);font-weight:900;letter-spacing:-1.5px;line-height:1.05;text-transform:uppercase}
+  .section-head h2 span{color:var(--accent2)}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:17px}
+
+  /* ---------- STATS (ИНФОГРАФИКА) ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .stat{background:var(--bg2);padding:36px 24px;text-align:center;transition:.3s}
+  .stat:hover{background:var(--card)}
+  .stat .num{font-size:clamp(36px,4.5vw,58px);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--accent2);font-variant-numeric:tabular-nums}
+  .stat .num small{font-size:.45em;color:var(--accent);vertical-align:super;font-weight:800}
+  .stat .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:12px;font-weight:700}
+
+  /* ---------- TIMELINE (ИНФОГРАФИКА) ---------- */
+  .timeline{position:relative;margin-top:20px;padding-left:32px}
+  .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
+  .tl-item{position:relative;padding-bottom:36px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:'';position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(225,29,46,.15)}
+  .tl-item .year{font-size:13px;font-weight:900;color:var(--accent2);letter-spacing:2px;margin-bottom:6px}
+  .tl-item h4{font-size:19px;font-weight:800;margin-bottom:4px}
+  .tl-item p{color:var(--muted);font-size:15px}
+
+  /* ---------- DIRECTIONS ---------- */
+  .dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .dir{position:relative;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:36px 32px;overflow:hidden;transition:.35s;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  .dir::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(225,29,46,.12),transparent 60%);opacity:0;transition:.35s}
+  .dir:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .dir:hover::before{opacity:1}
+  .dir .idx{font-size:60px;font-weight:900;color:rgba(255,255,255,.05);position:absolute;top:12px;right:20px;letter-spacing:-3px;line-height:1}
+  .dir .ico{font-size:32px;margin-bottom:20px;position:relative;z-index:1}
+  .dir h3{font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px;text-transform:uppercase;position:relative;z-index:1}
+  .dir p{color:var(--muted);font-size:15px;position:relative;z-index:1}
+
+  /* ---------- SCHEDULE ---------- */
+  .sched{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .sched-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:32px 28px;transition:.3s;position:relative;overflow:hidden}
+  .sched-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:.4s}
+  .sched-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .sched-card:hover::before{transform:scaleX(1)}
+  .sched-card .day{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:16px}
+  .sched-card .time{font-size:34px;font-weight:900;letter-spacing:-1px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+  .sched-card .time span{color:var(--muted);font-weight:400;font-size:22px}
+  .sched-card .name{font-size:17px;font-weight:700;margin-bottom:6px}
+  .sched-card .coach{color:var(--muted);font-size:14px}
+
+  /* ---------- COACHES ---------- */
+  .coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .coach-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:.3s}
+  .coach-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .coach-photo{height:180px;background:linear-gradient(135deg,#1c1c26,#0e0e13);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:var(--accent);position:relative}
+  .coach-photo::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(225,29,46,.25),transparent 60%)}
+  .coach-body{padding:24px}
+  .coach-body h3{font-size:19px;font-weight:800;margin-bottom:4px}
+  .coach-body .role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:700;margin-bottom:12px}
+  .coach-body p{color:var(--muted);font-size:14px}
+
+  /* ---------- MEDIA ---------- */
+  .media{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .media-item{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px;transition:.3s}
+  .media-item:hover{border-color:var(--accent);transform:translateX(6px)}
+  .media-item .ico{font-size:28px;flex-shrink:0}
+  .media-item strong{display:block;font-size:16px;margin-bottom:2px}
+  .media-item small{color:var(--muted);font-size:13px}
+
+  /* ---------- CTA / FORM ---------- */
+  .cta{background:linear-gradient(135deg,#150507,#0e0e13 60%);border:1px solid var(--border);border-radius:14px;padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+  .cta::before{content:'';position:absolute;top:-100px;right:-100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,46,.25),transparent 70%)}
+  .cta h2{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-1px;line-height:1.05;text-transform:uppercase;margin-bottom:16px;position:relative;z-index:1}
+  .cta h2 span{color:var(--accent)}
+  .cta p{color:var(--muted);position:relative;z-index:1}
+  form{position:relative;z-index:1}
+  .field{margin-bottom:14px}
+  label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+  input,select,textarea{width:100%;padding:14px;background:#0a0a0e;border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:15px;font-family:inherit;transition:.2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  .error{color:var(--accent);font-size:12px;margin-top:4px;display:none}
+  .success{color:#4ade80;text-align:center;font-weight:700;display:none;margin-top:12px;font-size:14px}
+
+  footer{background:#050506;border-top:1px solid var(--border);padding:36px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- MOBILE ---------- */
+  @media(max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .dirs,.coaches{grid-template-columns:1fr}
+    .sched{grid-template-columns:1fr}
+    .media{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr;padding:40px 28px}
+  }
+  @media(max-width:768px){
+    .menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:20px;border-bottom:1px solid var(--border);gap:16px}
+    .menu.open{display:flex}
+    .burger{display:block}
+    section{padding:80px 0}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <div class="logo">АКАДЕМИЯ <span>ОЛЕЙНИКА</span></div>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="#about">О школе</a></li>
+        <li><a href="#directions">Направления</a></li>
+        <li><a href="#schedule">Расписание</a></li>
+        <li><a href="#coaches">Тренеры</a></li>
+        <li><a href="#media">Медиа</a></li>
+        <li><a href="#contact">Запись</a></li>
+      </ul>
+    </nav>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="tag">Легенда UFC · Тренер с 1998 года</div>
+    <h1>Стань<br>сильнее<em>в клетке</em><span class="outline">и в жизни</span></h1>
+    <p>Академия единоборств Алексея Олейника — единственного бойца в истории UFC, победившего удушающим «иезекииль» дважды. ММА, боевое самбо, грэпплинг и джиу-джитсу.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Записаться →</a>
+      <a href="#schedule" class="btn btn-outline">Расписание</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Листайте вниз ↓</div>
+</section>
+
+<!-- ABOUT + STATS -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">О школе</span>
+      <h2>Цифры, которые <span>говорят за себя</span></h2>
+      <p>Алексей Олейник — двукратный чемпион мира по боевому самбо, ветеран UFC и тренер, воспитавший более 100 чемпионов. Его академия — место, где техника ставится на фундамент борьбы.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-count="80">0</div><div class="lbl">боёв в ММА</div></div>
+      <div class="stat"><div class="num" data-count="100">0</div><div class="lbl">воспитанников-чемпионов</div></div>
+      <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">чемпионов мира</div></div>
+      <div class="stat"><div class="num" data-count="1998">0</div><div class="lbl">год начала тренерства</div></div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:80px">
+      <span class="kicker">Карьера</span>
+      <h2>Путь <span>легенды</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><div class="year">1998</div><h4>Начало тренерской деятельности</h4><p>Алексей начинает тренировать, совмещая с профессиональными выступлениями.</p></div>
+      <div class="tl-item"><div class="year">2000-е</div><h4>Двукратный чемпион мира по боевому самбо</h4><p>Формируется база, которая станет его фирменным стилем в ММА.</p></div>
+      <div class="tl-item"><div class="year">2014</div><h4>Дебют в UFC</h4><p>Победа над Энтони Хэмилтоном удушающим «иезекииль» — первый случай в истории промоушена.</p></div>
+      <div class="tl-item"><div class="year">2017</div><h4>Вторая победа «иезекиилем»</h4><p>Олейник становится единственным бойцом UFC с двумя победами этим приёмом.</p></div>
+      <div class="tl-item"><div class="year">2026</div><h4>Академия единоборств</h4><p>Тренировки в NEF Хорошёво и NEF Жулебино. Более 100 воспитанников-чемпионов.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="directions" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Направления</span>
+      <h2>Что мы <span>тренируем</span></h2>
+      <p>От базовой борьбы до соревновательного ММА — программа подбирается под уровень.</p>
+    </div>
+    <div class="dirs">
+      <div class="dir reveal"><span class="idx">01</span><span class="ico">🥊</span><h3>ММА</h3><p>Ударная техника, борьба, грэпплинг. Подготовка к соревнованиям и для себя.</p></div>
+      <div class="dir reveal"><span class="idx">02</span><span class="ico">🤼</span><h3>Боевое самбо</h3><p>База Олейника — двукратный чемпион мира. Броски, болевые, удушающие.</p></div>
+      <div class="dir reveal"><span class="idx">03</span><span class="ico">🤝</span><h3>Грэпплинг</h3><p>Захваты, болевые и удушающие. Коронные приёмы из арсенала UFC.</p></div>
+      <div class="dir reveal"><span class="idx">04</span><span class="ico">🥋</span><h3>Джиу-джитсу</h3><p>Базовая и продвинутая техника, работа в партере и стойке.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Расписание</span>
+      <h2>Три дня в <span>неделю</span></h2>
+      <p>Академия работает на базе NEF Хорошёво и NEF Жулебино. Тренировки — по предварительной записи.</p>
+    </div>
+    <div class="sched">
+      <div class="sched-card reveal">
+        <div class="day">Вторник</div>
+        <div class="time">19:00<span>–20:30</span></div>
+        <div class="name">ММА / Единоборства</div>
+        <div class="coach">Тренер: Алексей Олейник</div>
+      </div>
+      <div class="sched-card reveal">
+        <div class="day">Четверг</div>
+        <div class="time">19:00<span>–20:30</span></div>
+        <div class="name">ММА / Единоборства</div>
+        <div class="coach">Тренер: Алексей Олейник</div>
+      </div>
+      <div class="sched-card reveal">
+        <div class="day">Суббота</div>
+        <div class="time">11:00<span>–12:30</span></div>
+        <div class="name">День борьбы</div>
+        <div class="coach">Тренеры: Олейник, Бутенко</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Тренеры</span>
+      <h2>Команда <span>чемпионов</span></h2>
+    </div>
+    <div class="coaches">
+      <div class="coach-card reveal">
+        <div class="coach-photo">АО</div>
+        <div class="coach-body"><h3>Алексей Олейник</h3><div class="role">Основатель · Главный тренер</div><p>Единственный в UFC с двумя победами «иезекиилем». 80 боёв, тренер с 1998 года.</p></div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo">АБ</div>
+        <div class="coach-body"><h3>Александр Бутенко</h3><div class="role">Тренер · ММА</div><p>Действующий профессиональный боец, мастер спорта международного класса, чемпион M1 Challenge.</p></div>
+      </div>
+      <div class="coach-card reveal">
+        <div class="coach-photo">АР</div>
+        <div class="coach-body"><h3>Александр Романов</h3><div class="role">Тренер · ММА</div><p>Многократный победитель турниров по АРБ и боевому самбо, чемпион международных турниров.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Медиа</span>
+      <h2>Фото и <span>видео</span></h2>
+      <p>Официальные источники материалов академии и Алексея Олейника.</p>
+    </div>
+    <div class="media">
+      <a class="media-item reveal" href="https://t.me/mosakademy" target="_blank" rel="noopener"><span class="ico">📱</span><span><strong>Telegram-канал академии</strong><small>Фото и видео с тренировок, анонсы</small></span></a>
+      <a class="media-item reveal" href="https://www.nef.ru" target="_blank" rel="noopener"><span class="ico">🏢</span><span><strong>NEF — школа Олейника</strong><small>Клубы Хорошёво и Жулебино</small></span></a>
+      <a class="media-item reveal" href="https://www.sport.ua" target="_blank" rel="noopener"><span class="ico">🎬</span><span><strong>Видео боёв UFC</strong><small>Олейник — Вердум, Олейник — Льюис</small></span></a>
+      <a class="media-item reveal" href="https://ria.ru" target="_blank" rel="noopener"><span class="ico">📷</span><span><strong>РИА Новости Медиабанк</strong><small>Профессиональные фото с турниров UFC</small></span></a>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:24px">💡 Чтобы добавить свои фото: скачайте изображения из Telegram-канала или медиабанков, сохраните в папку <code>img/</code> и замените заглушки на <code>&lt;img src="img/photo.jpg"&gt;</code>.</p>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section id="contact">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <h2>Первая тренировка — <span>твой шаг</span></h2>
+        <p>Оставьте заявку — с вами свяжутся для подтверждения. Расписание: вт, чт 19:00–20:30 · сб 11:00–12:30.</p>
+      </div>
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label>Ваше имя *</label>
+          <input type="text" id="name" placeholder="Иван Иванов">
+          <div class="error" id="errName">Введите имя (минимум 2 символа)</div>
+        </div>
+        <div class="field">
+          <label>Телефон *</label>
+          <input type="tel" id="phone" placeholder="+7 900 000-00-00">
+          <div class="error" id="errPhone">Введите корректный телефон</div>
+        </div>
+        <div class="field">
+          <label>День тренировки</label>
+          <select id="day">
+            <option>Вторник 19:00–20:30</option>
+            <option>Четверг 19:00–20:30</option>
+            <option>Суббота 11:00–12:30 (День борьбы)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Отправить заявку</button>
+        <div class="success" id="success">Спасибо! Заявка принята. С вами свяжутся.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Академия единоборств Алексея Олейника · NEF Хорошёво / Жулебино<br>
+    Сайт-визитка. Официальная информация и запись — в Telegram-канале академии.
+  </div>
+</footer>
+
+<script>
+  // Header scroll
+  const header=document.getElementById('header');
+  addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
+
+  // Mobile menu
+  document.querySelectorAll('.menu a').forEach(l=>l.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+  // Reveal on scroll
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Animated counters
+  const counters=document.querySelectorAll('.num[data-count]');
+  const cio=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target, target=+el.dataset.count;
+        let start=0, dur=1400, t0=performance.now();
+        const tick=t=>{
+          const p=Math.min((t-t0)/dur,1);
+          const val=Math.floor(start+(target-start)*(1-Math.pow(1-p,3)));
+          el.textContent=val;
+          if(p<1)requestAnimationFrame(tick);else el.textContent=target;
+        };
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>cio.observe(c));
+
+  // Form validation
+  document.getElementById('bookingForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const errName=document.getElementById('errName'),errPhone=document.getElementById('errPhone'),success=document.getElementById('success');
+    let ok=true;
+    if(name.length<2){errName.style.display='block';ok=false}else errName.style.display='none';
+    if(phone.replace(/\D/g,'').length<10){errPhone.style.display='block';ok=false}else errPhone.style.display='none';
+    if(!ok)return;
+    success.style.display='block'; e.target.reset();
+    setTimeout(()=>success.style.display='none',5000);
+  });
+</script>
+</body>
+</html>
